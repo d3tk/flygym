@@ -1,4 +1,5 @@
 # Bulk output files
+/.output/
 MUJOCO_LOG.TXT
 demo_output/
 outputs/

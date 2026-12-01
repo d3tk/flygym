@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "template": "outdoor",
+  "seed": 19,
+  "objects": [
+    {
+      "asset": "polyhaven_apple",
+      "count": 1,
+      "mobility": "static",
+      "region_mm": [
+        [
+          -280,
+          -220
+        ],
+        [
+          -100,
+          220
+        ]
+      ]
+    }
+  ],
+  "deformation": "pinned_leaf"
+}

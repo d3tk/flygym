@@ -1,0 +1,520 @@
+{
+  "active_half_extent_mm": 200,
+  "designs": [
+    {
+      "id": "fruit_fall",
+      "title": "Mixed-fruit fall",
+      "description": "A compact fruit patch with a clear foreground approach and scattered sticks and stones.",
+      "ground": "brown_mud_leaves_01",
+      "uv_offset": [
+        0.35,
+        0.35
+      ],
+      "sun_direction": [
+        -0.5,
+        -0.4,
+        -1
+      ],
+      "sun_intensity": 55000,
+      "objects": [
+        {
+          "id": "A1",
+          "asset": "apple",
+          "xy_mm": [
+            -100,
+            35
+          ],
+          "scale": 0.9,
+          "euler_deg": [
+            15,
+            0,
+            -20
+          ]
+        },
+        {
+          "id": "K1",
+          "asset": "kiwi",
+          "xy_mm": [
+            40,
+            20
+          ],
+          "scale": 1,
+          "euler_deg": [
+            85,
+            0,
+            20
+          ]
+        },
+        {
+          "id": "A2",
+          "asset": "apple",
+          "xy_mm": [
+            120,
+            110
+          ],
+          "scale": 0.7,
+          "euler_deg": [
+            8,
+            10,
+            35
+          ]
+        },
+        {
+          "id": "V1",
+          "asset": "avocado",
+          "xy_mm": [
+            -15,
+            125
+          ],
+          "scale": 1,
+          "euler_deg": [
+            60,
+            0,
+            -15
+          ]
+        },
+        {
+          "id": "R1",
+          "asset": "rock",
+          "xy_mm": [
+            -160,
+            -100
+          ],
+          "scale": 0.6
+        },
+        {
+          "id": "R2",
+          "asset": "rock",
+          "xy_mm": [
+            125,
+            -110
+          ],
+          "scale": 0.5
+        },
+        {
+          "id": "R3",
+          "asset": "rock",
+          "xy_mm": [
+            165,
+            30
+          ],
+          "scale": 0.7
+        },
+        {
+          "id": "R4",
+          "asset": "rock",
+          "xy_mm": [
+            -20,
+            -70
+          ],
+          "scale": 0.4
+        },
+        {
+          "id": "R5",
+          "asset": "rock",
+          "xy_mm": [
+            50,
+            170
+          ],
+          "scale": 0.5
+        },
+        {
+          "id": "T1",
+          "asset": "twig",
+          "xy_mm": [
+            -100,
+            -50
+          ],
+          "length_mm": 25,
+          "radius_mm": 0.5,
+          "euler_deg": [
+            0,
+            0,
+            25
+          ]
+        },
+        {
+          "id": "T2",
+          "asset": "twig",
+          "xy_mm": [
+            80,
+            -45
+          ],
+          "length_mm": 35,
+          "radius_mm": 0.6,
+          "euler_deg": [
+            0,
+            0,
+            -30
+          ]
+        },
+        {
+          "id": "T3",
+          "asset": "twig",
+          "xy_mm": [
+            -140,
+            150
+          ],
+          "length_mm": 30,
+          "radius_mm": 0.4,
+          "euler_deg": [
+            0,
+            0,
+            70
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open_clearing",
+      "title": "Open foraging clearing",
+      "description": "Fruit and clutter frame an open central region, with lower-angle afternoon lighting.",
+      "ground": "brown_mud_leaves_01",
+      "uv_offset": [
+        0.15,
+        0.52
+      ],
+      "sun_direction": [
+        0.7,
+        -0.2,
+        -0.5
+      ],
+      "sun_intensity": 45000,
+      "objects": [
+        {
+          "id": "A1",
+          "asset": "apple",
+          "xy_mm": [
+            -120,
+            105
+          ],
+          "scale": 0.85,
+          "euler_deg": [
+            10,
+            0,
+            -30
+          ]
+        },
+        {
+          "id": "V1",
+          "asset": "avocado",
+          "xy_mm": [
+            100,
+            95
+          ],
+          "scale": 1,
+          "euler_deg": [
+            90,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "K1",
+          "asset": "kiwi",
+          "xy_mm": [
+            -105,
+            -45
+          ],
+          "scale": 1,
+          "euler_deg": [
+            85,
+            0,
+            -15
+          ]
+        },
+        {
+          "id": "K2",
+          "asset": "kiwi",
+          "xy_mm": [
+            115,
+            -65
+          ],
+          "scale": 1,
+          "euler_deg": [
+            90,
+            0,
+            20
+          ]
+        },
+        {
+          "id": "R1",
+          "asset": "rock",
+          "xy_mm": [
+            -175,
+            -110
+          ],
+          "scale": 0.6
+        },
+        {
+          "id": "R2",
+          "asset": "rock",
+          "xy_mm": [
+            -165,
+            10
+          ],
+          "scale": 0.5
+        },
+        {
+          "id": "R3",
+          "asset": "rock",
+          "xy_mm": [
+            155,
+            25
+          ],
+          "scale": 0.5
+        },
+        {
+          "id": "R4",
+          "asset": "rock",
+          "xy_mm": [
+            160,
+            170
+          ],
+          "scale": 0.7
+        },
+        {
+          "id": "R5",
+          "asset": "rock",
+          "xy_mm": [
+            35,
+            170
+          ],
+          "scale": 0.4
+        },
+        {
+          "id": "R6",
+          "asset": "rock",
+          "xy_mm": [
+            -55,
+            150
+          ],
+          "scale": 0.4
+        },
+        {
+          "id": "T1",
+          "asset": "twig",
+          "xy_mm": [
+            -145,
+            -105
+          ],
+          "length_mm": 35,
+          "radius_mm": 0.5,
+          "euler_deg": [
+            0,
+            0,
+            80
+          ]
+        },
+        {
+          "id": "T2",
+          "asset": "twig",
+          "xy_mm": [
+            145,
+            -140
+          ],
+          "length_mm": 32,
+          "radius_mm": 0.6,
+          "euler_deg": [
+            0,
+            0,
+            20
+          ]
+        },
+        {
+          "id": "T3",
+          "asset": "twig",
+          "xy_mm": [
+            -130,
+            20
+          ],
+          "length_mm": 30,
+          "radius_mm": 0.4,
+          "euler_deg": [
+            0,
+            0,
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woodland_edge",
+      "title": "Woodland edge",
+      "description": "Leaf-litter ground with a native-scale stump backdrop and a scanned branch framing the active area.",
+      "ground": "leaves_forest_ground",
+      "uv_offset": [
+        0.4,
+        0.25
+      ],
+      "sun_direction": [
+        -0.4,
+        0.2,
+        -1
+      ],
+      "sun_intensity": 35000,
+      "objects": [
+        {
+          "id": "A1",
+          "asset": "apple",
+          "xy_mm": [
+            -75,
+            80
+          ],
+          "scale": 0.75,
+          "euler_deg": [
+            12,
+            0,
+            20
+          ]
+        },
+        {
+          "id": "K1",
+          "asset": "kiwi",
+          "xy_mm": [
+            75,
+            20
+          ],
+          "scale": 1,
+          "euler_deg": [
+            90,
+            0,
+            -10
+          ]
+        },
+        {
+          "id": "S1",
+          "asset": "stump",
+          "xy_mm": [
+            -600,
+            1100
+          ],
+          "scale": 1,
+          "backdrop": true
+        },
+        {
+          "id": "B1",
+          "asset": "branch",
+          "xy_mm": [
+            270,
+            0
+          ],
+          "scale": 1,
+          "backdrop": true
+        },
+        {
+          "id": "R1",
+          "asset": "rock",
+          "xy_mm": [
+            -150,
+            -80
+          ],
+          "scale": 0.6
+        },
+        {
+          "id": "R2",
+          "asset": "rock",
+          "xy_mm": [
+            -20,
+            -100
+          ],
+          "scale": 0.5
+        },
+        {
+          "id": "R3",
+          "asset": "rock",
+          "xy_mm": [
+            130,
+            -100
+          ],
+          "scale": 0.4
+        },
+        {
+          "id": "R4",
+          "asset": "rock",
+          "xy_mm": [
+            150,
+            100
+          ],
+          "scale": 0.7
+        },
+        {
+          "id": "R5",
+          "asset": "rock",
+          "xy_mm": [
+            0,
+            160
+          ],
+          "scale": 0.4
+        },
+        {
+          "id": "R6",
+          "asset": "rock",
+          "xy_mm": [
+            -170,
+            130
+          ],
+          "scale": 0.6
+        },
+        {
+          "id": "T1",
+          "asset": "twig",
+          "xy_mm": [
+            -100,
+            -40
+          ],
+          "length_mm": 28,
+          "radius_mm": 0.5,
+          "euler_deg": [
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "id": "T2",
+          "asset": "twig",
+          "xy_mm": [
+            40,
+            -65
+          ],
+          "length_mm": 30,
+          "radius_mm": 0.4,
+          "euler_deg": [
+            0,
+            0,
+            50
+          ]
+        },
+        {
+          "id": "T3",
+          "asset": "twig",
+          "xy_mm": [
+            130,
+            130
+          ],
+          "length_mm": 35,
+          "radius_mm": 0.5,
+          "euler_deg": [
+            0,
+            0,
+            -20
+          ]
+        }
+      ],
+      "overview": {
+        "pos_mm": [
+          700,
+          -1000,
+          900
+        ],
+        "target_mm": [
+          -200,
+          450,
+          130
+        ],
+        "fovy_deg": 50
+      }
+    }
+  ]
+}

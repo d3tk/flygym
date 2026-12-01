@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "template": "kitchen",
+  "seed": 8,
+  "lighting": "warm",
+  "objects": [
+    {"asset": "polyhaven_apple", "count": 1, "mobility": "static", "region_mm": [[-300, -180], [-100, 180]]},
+    {"asset": "banana_peel", "count": 1, "mobility": "dynamic", "region_mm": [[120, -180], [300, 180]]}
+  ]
+}

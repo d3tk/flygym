@@ -1,0 +1,2 @@
+# Install into the existing FlyGym dev environment without updating MuJoCo.
+coacd==1.0.14

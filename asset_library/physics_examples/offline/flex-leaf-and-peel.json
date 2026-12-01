@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "template": "outdoor",
+  "seed": 24,
+  "deformation": "pinned_leaf",
+  "objects": [
+    {"asset": "banana_peel", "count": 1, "mobility": "dynamic", "region_mm": [[200, -330], [370, -140]]}
+  ]
+}

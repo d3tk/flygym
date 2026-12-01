@@ -1,0 +1,299 @@
+{
+  "version": 2,
+  "preview_grid_points": 257,
+  "agent_clearance_mm": 2,
+  "access_grid_mm": 5,
+  "templates": {
+    "kitchen": {
+      "title": "Kitchen — preparation and leftovers",
+      "rng_stream": 0,
+      "extent_mm": [
+        1000,
+        700
+      ],
+      "surface": "countertop",
+      "terrain_relief_mm": [
+        0,
+        0
+      ],
+      "ground_choices": [
+        "counter_quartz",
+        "counter_dark",
+        "counter_oak"
+      ],
+      "lighting_choices": [
+        "window",
+        "artificial"
+      ],
+      "groups": [
+        {
+          "name": "fresh_fruit",
+          "support": "counter",
+          "anchor": "storage",
+          "count": [
+            2,
+            4
+          ],
+          "sigma_mm": 120,
+          "pool": {
+            "apple": 2,
+            "banana": 2,
+            "kiwi": 1,
+            "avocado": 1
+          },
+          "resource": true
+        },
+        {
+          "name": "prepared_food",
+          "support": "board",
+          "anchor": "preparation",
+          "count": [
+            1,
+            1
+          ],
+          "sigma_mm": 75,
+          "pool": {
+            "orange_slice": 2,
+            "bun": 1
+          },
+          "resource": true
+        },
+        {
+          "name": "food_scraps",
+          "support": "board",
+          "anchor": "preparation",
+          "count": [
+            1,
+            2
+          ],
+          "sigma_mm": 90,
+          "pool": {
+            "banana_peel": 1,
+            "orange_peel": 2,
+            "waste_banana": 1
+          },
+          "resource": true
+        },
+        {
+          "name": "container",
+          "support": "counter",
+          "anchor": "storage",
+          "count": [
+            0,
+            1
+          ],
+          "sigma_mm": 160,
+          "pool": {
+            "cup": 1
+          }
+        }
+      ],
+      "constraints": [
+        "Food scraps cluster at the preparation board",
+        "Whole projected footprints fit their named support surface",
+        "Counter and board have separate suitable spawn locations",
+        "Each food resource has a geometric approach from a spawn on the same support"
+      ]
+    },
+    "outdoor_waste": {
+      "title": "Outdoor food waste",
+      "rng_stream": 1,
+      "extent_mm": [
+        800,
+        800
+      ],
+      "surface": "soil",
+      "terrain_relief_mm": [
+        3,
+        8
+      ],
+      "ground_choices": [
+        "brown_mud_leaves_01"
+      ],
+      "lighting_choices": [
+        "daylight",
+        "low_sun"
+      ],
+      "groups": [
+        {
+          "name": "decaying_food",
+          "support": "ground",
+          "anchor": "compost",
+          "count": [
+            3,
+            5
+          ],
+          "sigma_mm": 105,
+          "pool": {
+            "rotten_apple": 2,
+            "waste_apple": 2,
+            "waste_banana": 1
+          },
+          "resource": true,
+          "fermentation_proxy": true,
+          "burial_fraction": [
+            0.15,
+            0.3
+          ]
+        },
+        {
+          "name": "scattered_scraps",
+          "support": "ground",
+          "anchor": "food",
+          "count": [
+            2,
+            4
+          ],
+          "sigma_mm": 125,
+          "pool": {
+            "orange_peel": 2,
+            "banana_peel": 1,
+            "orange_slice": 1
+          },
+          "resource": true,
+          "burial_fraction": [
+            0.25,
+            0.4
+          ]
+        },
+        {
+          "name": "wood_debris",
+          "support": "ground",
+          "anchor": "edge",
+          "count": [
+            1,
+            2
+          ],
+          "sigma_mm": 90,
+          "pool": {
+            "bark_debris": 1
+          },
+          "burial_fraction": [
+            0.1,
+            0.2
+          ]
+        },
+        {
+          "name": "stones",
+          "support": "ground",
+          "anchor": "edge",
+          "count": [
+            2,
+            4
+          ],
+          "sigma_mm": 120,
+          "pool": {
+            "rock": 1
+          },
+          "burial_fraction": [
+            0.2,
+            0.35
+          ]
+        }
+      ],
+      "constraints": [
+        "Decaying food uses spatial clusters, not uniform scatter",
+        "Smaller scraps occur around food",
+        "Objects are partially buried in terrain by a sampled fraction of their rotated vertical extent",
+        "Resource approaches are geometrically connected to an open spawn",
+        "Odor metadata is an uncalibrated semantic proxy"
+      ]
+    },
+    "forest_floor": {
+      "title": "Forest floor",
+      "rng_stream": 2,
+      "extent_mm": [
+        1200,
+        1200
+      ],
+      "surface": "soil",
+      "terrain_relief_mm": [
+        8,
+        18
+      ],
+      "ground_choices": [
+        "brown_mud_leaves_01",
+        "leaves_forest_ground"
+      ],
+      "lighting_choices": [
+        "dappled_daylight"
+      ],
+      "groups": [
+        {
+          "name": "stump_backdrop",
+          "support": "ground",
+          "anchor": "backdrop",
+          "count": [
+            1,
+            1
+          ],
+          "sigma_mm": 0,
+          "pool": {
+            "stump": 1,
+            "stump2": 1
+          },
+          "backdrop": true
+        },
+        {
+          "name": "fallen_branches",
+          "support": "ground",
+          "anchor": "center",
+          "count": [
+            1,
+            1
+          ],
+          "sigma_mm": 100,
+          "pool": {
+            "branch": 1
+          }
+        },
+        {
+          "name": "bark",
+          "support": "ground",
+          "anchor": "wood",
+          "count": [
+            1,
+            2
+          ],
+          "sigma_mm": 210,
+          "pool": {
+            "bark_debris": 1
+          }
+        },
+        {
+          "name": "stones",
+          "support": "ground",
+          "anchor": "wood",
+          "count": [
+            3,
+            6
+          ],
+          "sigma_mm": 230,
+          "pool": {
+            "rock": 1
+          }
+        },
+        {
+          "name": "moss_cover",
+          "support": "ground",
+          "anchor": "shelter",
+          "count": [
+            12,
+            28
+          ],
+          "sigma_mm": 55,
+          "pool": {
+            "moss": 1
+          }
+        }
+      ],
+      "constraints": [
+        "Native-scale stump may cross the study-area boundary",
+        "Fallen wood has geometric support",
+        "Moss clusters beside sheltered woody edges using a shade proxy",
+        "The ground has more relief than the waste template",
+        "No concentrated fruit resource is assumed"
+      ]
+    }
+  }
+}

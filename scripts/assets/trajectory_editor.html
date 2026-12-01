@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlyGym Route Editor</title>
+<style>
+:root{color-scheme:dark;font:15px system-ui,sans-serif;background:#15201c;color:#e9eee8}
+body{max-width:980px;margin:28px auto;padding:0 18px}
+h1{font-size:27px;margin:0 0 8px} p{margin:10px 0;color:#c4d3ca}
+.controls{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:16px 0}
+select,button,.file{font:inherit;padding:8px 12px;border:1px solid #60716a;border-radius:6px;background:#273830;color:inherit}
+button,.file{cursor:pointer} button:disabled{opacity:.45;cursor:default}
+#save{background:#bada93;color:#15201c;font-weight:650}
+canvas{display:block;width:100%;max-height:73vh;object-fit:contain;background:#1b2b25;border-radius:8px;touch-action:none;cursor:crosshair}
+#status{font-variant-numeric:tabular-nums}
+</style>
+<h1>FlyGym Route Editor</h1>
+<p>Click to place waypoints or drag to draw. Your first point is the start. Leave room around the shaded obstacles.</p>
+<div class="controls">
+  <select id="scene" aria-label="Scene layout"></select>
+  <label class="file">Load layout <input id="file" type="file" accept=".json,application/json" hidden></label>
+  <button id="undo" type="button">Undo</button>
+  <button id="clear" type="button">Clear</button>
+  <button id="save" type="button">Download route JSON</button>
+</div>
+<canvas id="map" width="960" height="660" aria-label="Top-down scene drawing surface"></canvas>
+<p id="status" role="status"></p>
+<script id="layouts" type="application/json">[]</script>
+<script>
+const $ = id => document.getElementById(id);
+const canvas = $('map');
+const ctx = canvas.getContext('2d');
+const layouts = JSON.parse($('layouts').textContent);
+let layout, points = [], history = [], stroke, view;
+
+function setLayout(index) {
+  layout = layouts[index];
+  $('scene').value = String(index);
+  points = [];
+  history = [];
+  stroke = null;
+  draw();
+}
+function addLayout(data, name) {
+  const surfaces = data.surfaces || data.support_surfaces;
+  if (!surfaces?.[0]?.polygon_xy_mm?.length || !Array.isArray(data.objects)) {
+    throw Error('Select a FlyGym layout.json or object_map.json.');
+  }
+  const scene = data.scene || data.id || name;
+  const index = layouts.push({...data, scene, surfaces}) - 1;
+  $('scene').add(new Option(scene.replaceAll('_', ' '), index));
+  return index;
+}
+function polygon(vertices, fill, clearance = false) {
+  if (!vertices?.length) return;
+  ctx.beginPath();
+  for (const [x,y] of vertices) ctx.lineTo(view.x + x * view.scale, view.y - y * view.scale);
+  ctx.closePath();
+  if (clearance) {
+    ctx.strokeStyle = '#7a382744';
+    ctx.lineWidth = 24 * view.scale;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+  }
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+function mark([x,y], fill) {
+  ctx.beginPath();
+  ctx.arc(view.x + x * view.scale, view.y - y * view.scale, 5, 0, Math.PI * 2);
+  ctx.fillStyle = fill;
+  ctx.fill();
+}
+const distance = (a,b) => Math.hypot(a[0]-b[0], a[1]-b[1]);
+function draw() {
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  $('undo').disabled = $('clear').disabled = !points.length;
+  $('save').disabled = points.length < 2;
+  if (!layout) {
+    $('status').textContent = 'Load a scene layout to start drawing.';
+    return;
+  }
+  const [xs,ys] = [0,1].map(axis => layout.surfaces[0].polygon_xy_mm.map(p => p[axis]));
+  const [minX,maxX,minY,maxY] = [Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];
+  const scale = Math.min((canvas.width-48)/(maxX-minX),(canvas.height-48)/(maxY-minY));
+  view = {scale,x:(canvas.width-(minX+maxX)*scale)/2,y:(canvas.height+(minY+maxY)*scale)/2};
+  layout.surfaces.forEach((surface,i) => polygon(surface.polygon_xy_mm, i ? '#bab089' : '#e8e1c9', i > 0));
+  for (const object of layout.objects) polygon(object.footprint_xy_mm, object.resource ? '#a75833' : '#677047', true);
+  if (points.length) {
+    ctx.beginPath();
+    for (const [x,y] of points) ctx.lineTo(view.x + x*scale, view.y - y*scale);
+    ctx.strokeStyle = '#1954a1';
+    ctx.lineWidth = 3;
+    ctx.lineJoin = 'round';
+    ctx.stroke();
+    for (const p of points) mark(p, '#1954a1');
+    mark(points[0], '#127247');
+    if (points.length > 1) mark(points.at(-1), '#992351');
+  }
+  const length = points.slice(1).reduce((sum,p,i) => sum + distance(p,points[i]), 0);
+  $('status').textContent = points.length
+    ? `${points.length} points · ${Math.round(length)} mm · green start · magenta finish`
+    : 'Draw your route on the scene.';
+}
+function worldPoint(event) {
+  const box = canvas.getBoundingClientRect();
+  const scale = Math.min(box.width/canvas.width, box.height/canvas.height);
+  const x = (event.clientX-box.left-(box.width-canvas.width*scale)/2)/scale;
+  const y = (event.clientY-box.top-(box.height-canvas.height*scale)/2)/scale;
+  return [(x-view.x)/view.scale,(view.y-y)/view.scale];
+}
+function simplify(path) {
+  if (path.length < 3) return path;
+  const start = path[0], end = path.at(-1);
+  const dx = end[0]-start[0], dy = end[1]-start[1];
+  const length2 = dx*dx + dy*dy;
+  let split = 0, error = 2;
+  for (let i=1; i<path.length-1; i++) {
+    const p = path[i];
+    const t = length2 ? Math.max(0,Math.min(1,((p[0]-start[0])*dx+(p[1]-start[1])*dy)/length2)) : 0;
+    const deviation = distance(p,[start[0]+t*dx,start[1]+t*dy]);
+    if (deviation > error) { split = i; error = deviation; }
+  }
+  return split ? [...simplify(path.slice(0,split+1)).slice(0,-1), ...simplify(path.slice(split))] : [start,end];
+}
+canvas.onpointerdown = event => {
+  if (!layout || event.button !== 0 || stroke) return;
+  canvas.setPointerCapture(event.pointerId);
+  stroke = {id:event.pointerId, offset:points.length};
+  points.push(worldPoint(event));
+  draw();
+};
+canvas.onpointermove = event => {
+  if (stroke?.id !== event.pointerId) return;
+  const p = worldPoint(event);
+  if (distance(p,points.at(-1)) >= 3) { points.push(p); draw(); }
+};
+canvas.onlostpointercapture = event => {
+  if (stroke?.id !== event.pointerId) return;
+  const {offset} = stroke;
+  const tail = simplify(points.splice(offset));
+  for (const p of tail) {
+    if (!points.length || distance(p,points.at(-1)) >= 1) points.push(p);
+  }
+  if (points.length > offset) history.push(offset);
+  stroke = null;
+  draw();
+};
+$('undo').onclick = () => { if (history.length) points.length = history.pop(); draw(); };
+$('clear').onclick = () => { points = []; history = []; draw(); };
+$('scene').onchange = event => setLayout(Number(event.target.value));
+$('file').onchange = async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+  try { setLayout(addLayout(JSON.parse(await file.text()),file.name.replace(/\.json$/i,''))); }
+  catch (error) { $('status').textContent = error.message; }
+  event.target.value = '';
+};
+$('save').onclick = () => {
+  const rounded = points.map(p => p.map(x => Math.round(x*100)/100));
+  const route = {scene:layout.scene,start_xy_mm:rounded[0],waypoints_mm:rounded.slice(1)};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(route,null,2)+'\n'],{type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = layout.scene + '-route.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+};
+const builtIn = layouts.splice(0);
+for (const data of builtIn) addLayout(data,data.scene);
+if (layouts.length) setLayout(0); else draw();
+</script>
+</html>

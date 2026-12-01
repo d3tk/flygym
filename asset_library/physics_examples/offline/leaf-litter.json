@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "template": "outdoor",
+  "seed": 19,
+  "objects": [
+    {"asset": "dry_quiver_leaf", "count": 1, "mobility": "static", "region_mm": [[-380, -220], [-240, 220]]},
+    {"asset": "dry_quiver_leaf", "count": 1, "mobility": "static", "region_mm": [[240, -220], [380, 220]]},
+    {"asset": "banana_peel", "count": 1, "mobility": "static", "region_mm": [[-100, 290], [100, 450]]}
+  ]
+}

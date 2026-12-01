@@ -41,6 +41,8 @@ For installation, see [the documentation page](https://neuromechfly.org/installa
 This fork targets MuJoCo 4.0.1 and MuJoCo-Warp 4.0.1. For development, install
 with `uv sync --extra dev --extra examples --extra rl --extra warp`.
 The lockfile also selects Warp 1.19.0; CUDA acceleration requires an NVIDIA GPU.
+CUDA 12 driver environments need NVIDIA’s compatibility wheel; see
+[the testing instructions](tests/README.md).
 
 MuJoCo 4 splits its Python distribution into several packages. When upgrading
 an existing pip environment, uninstall the old MuJoCo package first, then
@@ -49,3 +51,6 @@ reinstall FlyGym (for example, `python -m pip uninstall -y mujoco` followed by
 [upstream migration notes](https://github.com/google-deepmind/mujoco/releases/tag/4.0.0).
 
 To get started, follow [tutorials here](https://neuromechfly.org/tutorials).
+
+This fork also includes an experimental [apple asset library and import pipeline](asset_library/README.md)
+for standalone MuJoCo/Filament scenes, with separate visual and collision geometry.

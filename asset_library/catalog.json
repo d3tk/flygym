@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "assets": [
+    {
+      "id": "polyhaven_apple",
+      "category": "fruit",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/food_apple_01",
+      "license": "CC0-1.0",
+      "documented_width_mm": 100,
+      "fetch_script": "scripts/assets/fetch_reference_apple.py",
+      "status": "reference import validated"
+    },
+    {
+      "id": "synthetic_apple",
+      "category": "fruit",
+      "source_kind": "synthetic_reconstruction",
+      "source_url": "https://huggingface.co/datasets/dxgl/multiview-datasets",
+      "license": "CC0-1.0",
+      "assumed_width_mm": 100,
+      "reconstruction_script": "scripts/assets/reconstruct_apple.sh",
+      "status": "On hold: use the Poly Haven reference for current work; reconstruction needs further quality work"
+    },
+    {
+      "id": "brown_mud_leaves_01",
+      "category": "ground_material",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/brown_mud_leaves_01",
+      "license": "CC0-1.0",
+      "fetch_script": "scripts/assets/fetch_orchard_assets.py",
+      "status": "validated in orchard scene 2648157",
+      "material_tile_mm": 1300
+    },
+    {
+      "id": "rock_09",
+      "category": "stone",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/rock_09",
+      "license": "CC0-1.0",
+      "fetch_script": "scripts/assets/fetch_orchard_assets.py",
+      "status": "validated in orchard scene 2648157",
+      "design_width_mm": 8
+    },
+    {
+      "id": "tree_bark_03",
+      "category": "bark_material",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/tree_bark_03",
+      "license": "CC0-1.0",
+      "fetch_script": "scripts/assets/fetch_orchard_assets.py",
+      "status": "validated in orchard scene 2648157",
+      "source_material_tile_mm": 1000,
+      "twig_material_tile_mm": 12
+    },
+    {
+      "id": "food_kiwi_01",
+      "category": "fruit",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/food_kiwi_01",
+      "license": "CC0-1.0",
+      "native_dimensions_mm": [
+        69.51959803700447,
+        68.62715631723404,
+        90.06310164477327
+      ],
+      "selected_object": null,
+      "fetch_script": "scripts/assets/fetch_scene_design_assets.py",
+      "status": "visual scene preview validated; physics/collision not validated"
+    },
+    {
+      "id": "food_avocado_01",
+      "category": "fruit",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/food_avocado_01",
+      "license": "CC0-1.0",
+      "native_dimensions_mm": [
+        95.18590942025185,
+        94.56679597496986,
+        143.23448191862553
+      ],
+      "selected_object": null,
+      "fetch_script": "scripts/assets/fetch_scene_design_assets.py",
+      "status": "visual scene preview validated; physics/collision not validated"
+    },
+    {
+      "id": "tree_stump_01",
+      "category": "wood",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/tree_stump_01",
+      "license": "CC0-1.0",
+      "native_dimensions_mm": [
+        1425.5504608154297,
+        1590.3143286705017,
+        572.6675391197205
+      ],
+      "selected_object": null,
+      "fetch_script": "scripts/assets/fetch_scene_design_assets.py",
+      "status": "visual scene preview validated; physics/collision not validated"
+    },
+    {
+      "id": "dry_branches_medium_01",
+      "category": "wood",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/dry_branches_medium_01",
+      "license": "CC0-1.0",
+      "native_dimensions_mm": [
+        130.568977445364,
+        777.1258430486865,
+        143.25981923492083
+      ],
+      "selected_object": "dry_branches_medium_01_c",
+      "fetch_script": "scripts/assets/fetch_scene_design_assets.py",
+      "status": "visual scene preview validated; physics/collision not validated"
+    },
+    {
+      "id": "leaves_forest_ground",
+      "category": "ground_material",
+      "source_kind": "reference",
+      "source_url": "https://polyhaven.com/a/leaves_forest_ground",
+      "license": "CC0-1.0",
+      "material_tile_mm": 1260,
+      "fetch_script": "scripts/assets/fetch_scene_design_assets.py",
+      "status": "visual scene preview validated"
+    },
+    {
+      "source_url": "https://polyhaven.com/a/bananas",
+      "license": "CC0-1.0",
+      "source_dimensions_mm": [
+        99.09537807106972,
+        188.86340409517288,
+        43.3455016463995
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": "bananas_b",
+      "id": "banana",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 99.09537807106972,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://sketchfab.com/3d-models/6837ff9043d94451926b22987f3dacde",
+      "license": "CC-BY-4.0",
+      "source_dimensions_mm": [
+        5.120001092106734,
+        3.2581099110805503,
+        2.6084968109540263
+      ],
+      "scale_basis": "Explicit category calibration: longest dimension 180.0 mm; source units not physically plausible",
+      "selected_object": null,
+      "canonical_longest_mm": 180.0,
+      "archive_sha256": "433bf0ce0a1edcb58b5a2cb8a58277101920223893330b472c0d29ed99c77ce6",
+      "attribution": "Model Information:\n* title:\tBanana Peel\n* source:\thttps://sketchfab.com/3d-models/banana-peel-6837ff9043d94451926b22987f3dacde\n* author:\tHouse Doctor (https://sketchfab.com/chin4grci4)\n\nModel License:\n* license type:\tCC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)\n* requirements:\tAuthor must be credited. Commercial use is allowed.\n\nIf you use this 3D model in your project be sure to copy paste this credit wherever you share it:\nThis work is based on \"Banana Peel\" (https://sketchfab.com/3d-models/banana-peel-6837ff9043d94451926b22987f3dacde) by House Doctor (https://sketchfab.com/chin4grci4) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "id": "banana_peel",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 180.0,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://polyhaven.com/a/bark_debris_01",
+      "license": "CC0-1.0",
+      "source_dimensions_mm": [
+        187.3619556427002,
+        398.6740857362747,
+        65.67719765007496
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": "bark_debris_01_a",
+      "id": "bark_debris",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 187.3619556427002,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://polyhaven.com/a/hamburger_buns",
+      "license": "CC0-1.0",
+      "source_dimensions_mm": [
+        104.16404157876968,
+        113.79648745059967,
+        63.31926880375249
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": "hamburger_buns_01",
+      "id": "bun",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 104.16404157876968,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://polyhaven.com/a/moss_01",
+      "license": "CC0-1.0",
+      "source_dimensions_mm": [
+        18.1799721904099,
+        14.003116637468338,
+        27.74728268684612
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": "moss_01_c_LOD0",
+      "id": "moss",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 18.1799721904099,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://sketchfab.com/3d-models/531416470faa4711b8c6849061c34357",
+      "license": "CC-BY-4.0",
+      "source_dimensions_mm": [
+        130.57619333267212,
+        157.46547374874353,
+        97.95333724468945
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": "Orange_Peel_GEO",
+      "canonical_longest_mm": null,
+      "archive_sha256": "2ff175e88422cc0f9568bf564ca00428efbf2cefca5ed799040ddd568569a64d",
+      "attribution": "Model Information:\n* title:\tRotten Dirty Organic Waste\n* source:\thttps://sketchfab.com/3d-models/rotten-dirty-organic-waste-531416470faa4711b8c6849061c34357\n* author:\tSunbox Games (https://sketchfab.com/sunboxgames)\n\nModel License:\n* license type:\tCC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)\n* requirements:\tAuthor must be credited. Commercial use is allowed.\n\nIf you use this 3D model in your project be sure to copy paste this credit wherever you share it:\nThis work is based on \"Rotten Dirty Organic Waste\" (https://sketchfab.com/3d-models/rotten-dirty-organic-waste-531416470faa4711b8c6849061c34357) by Sunbox Games (https://sketchfab.com/sunboxgames) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "id": "orange_peel",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 130.57619333267212,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://sketchfab.com/3d-models/98514894eb7d4c029a3ae29c976fed05",
+      "license": "CC-BY-4.0",
+      "source_dimensions_mm": [
+        67.87800043821335,
+        39.76199962198734,
+        37.38600015640259
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": null,
+      "canonical_longest_mm": null,
+      "archive_sha256": "721c66a4d0067875a4274e82dac62df183ca62e3678c90f7a6627ffa8ee4e1b7",
+      "attribution": "Model Information:\n* title:\tOrange Slice (FREE)\n* source:\thttps://sketchfab.com/3d-models/orange-slice-free-98514894eb7d4c029a3ae29c976fed05\n* author:\tinciprocal (https://sketchfab.com/inciprocal.com)\n\nModel License:\n* license type:\tCC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)\n* requirements:\tAuthor must be credited. Commercial use is allowed.\n\nIf you use this 3D model in your project be sure to copy paste this credit wherever you share it:\nThis work is based on \"Orange Slice (FREE)\" (https://sketchfab.com/3d-models/orange-slice-free-98514894eb7d4c029a3ae29c976fed05) by inciprocal (https://sketchfab.com/inciprocal.com) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "id": "orange_slice",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 67.87800043821335,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://polyhaven.com/a/rock_09",
+      "license": "CC0-1.0",
+      "source_dimensions_mm": [
+        74.00986179709435,
+        144.624512642622,
+        32.86941419355571
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "id": "rock_native",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 74.00986179709435,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://sketchfab.com/3d-models/12d4ca9aaac0442b831b9b1aaea9641e",
+      "license": "CC-BY-4.0",
+      "source_dimensions_mm": [
+        206.42846357971698,
+        210.82358418838442,
+        453.4386121371149
+      ],
+      "scale_basis": "Explicit category calibration: longest dimension 100.0 mm; source units not physically plausible",
+      "selected_object": null,
+      "canonical_longest_mm": 100.0,
+      "archive_sha256": "94f749072fa9d065d5b48645387c6789633b82d3907d41e47a1b2beea13c73f7",
+      "attribution": "Model Information:\n* title:\tRotten Apple New GAME READY\n* source:\thttps://sketchfab.com/3d-models/rotten-apple-new-game-ready-12d4ca9aaac0442b831b9b1aaea9641e\n* author:\tmaafif426161 (https://sketchfab.com/maafif426161)\n\nModel License:\n* license type:\tCC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)\n* requirements:\tAuthor must be credited. Commercial use is allowed.\n\nIf you use this 3D model in your project be sure to copy paste this credit wherever you share it:\nThis work is based on \"Rotten Apple New GAME READY\" (https://sketchfab.com/3d-models/rotten-apple-new-game-ready-12d4ca9aaac0442b831b9b1aaea9641e) by maafif426161 (https://sketchfab.com/maafif426161) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "id": "rotten_apple",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 45.525118076467486,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://polyhaven.com/a/tree_stump_02",
+      "license": "CC0-1.0",
+      "source_dimensions_mm": [
+        1521.6976404190063,
+        1392.5331234931946,
+        522.0921486616135
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": null,
+      "id": "stump2",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 1521.6976404190063,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://sketchfab.com/3d-models/531416470faa4711b8c6849061c34357",
+      "license": "CC-BY-4.0",
+      "source_dimensions_mm": [
+        113.13468217849731,
+        101.49323847144845,
+        140.90992510318756
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": "Apple_Rotten_GEO",
+      "canonical_longest_mm": null,
+      "archive_sha256": "2ff175e88422cc0f9568bf564ca00428efbf2cefca5ed799040ddd568569a64d",
+      "attribution": "Model Information:\n* title:\tRotten Dirty Organic Waste\n* source:\thttps://sketchfab.com/3d-models/rotten-dirty-organic-waste-531416470faa4711b8c6849061c34357\n* author:\tSunbox Games (https://sketchfab.com/sunboxgames)\n\nModel License:\n* license type:\tCC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)\n* requirements:\tAuthor must be credited. Commercial use is allowed.\n\nIf you use this 3D model in your project be sure to copy paste this credit wherever you share it:\nThis work is based on \"Rotten Dirty Organic Waste\" (https://sketchfab.com/3d-models/rotten-dirty-organic-waste-531416470faa4711b8c6849061c34357) by Sunbox Games (https://sketchfab.com/sunboxgames) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "id": "waste_apple",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 113.13468217849731,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    },
+    {
+      "source_url": "https://sketchfab.com/3d-models/531416470faa4711b8c6849061c34357",
+      "license": "CC-BY-4.0",
+      "source_dimensions_mm": [
+        193.43435764312744,
+        101.81467980146407,
+        224.99635815620422
+      ],
+      "scale_basis": "Native glTF metre-to-mm conversion",
+      "selected_object": "Banana_Peel_GEO",
+      "canonical_longest_mm": null,
+      "archive_sha256": "2ff175e88422cc0f9568bf564ca00428efbf2cefca5ed799040ddd568569a64d",
+      "attribution": "Model Information:\n* title:\tRotten Dirty Organic Waste\n* source:\thttps://sketchfab.com/3d-models/rotten-dirty-organic-waste-531416470faa4711b8c6849061c34357\n* author:\tSunbox Games (https://sketchfab.com/sunboxgames)\n\nModel License:\n* license type:\tCC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)\n* requirements:\tAuthor must be credited. Commercial use is allowed.\n\nIf you use this 3D model in your project be sure to copy paste this credit wherever you share it:\nThis work is based on \"Rotten Dirty Organic Waste\" (https://sketchfab.com/3d-models/rotten-dirty-organic-waste-531416470faa4711b8c6849061c34357) by Sunbox Games (https://sketchfab.com/sunboxgames) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)",
+      "id": "waste_banana",
+      "source_kind": "reference",
+      "category": "scene_object",
+      "canonical_width_mm": 193.43435764312744,
+      "prepare_script": "scripts/assets/prepare_template_assets.py",
+      "status": "imported; visual-only procedural previews validated in Raider job 2649765"
+    }
+  ]
+}
